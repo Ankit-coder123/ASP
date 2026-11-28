@@ -1,0 +1,33 @@
+@page
+@model AboutModel
+@{
+    ViewData["Title"] = "About";
+}
+
+<h1>About Razor Pages</h1>
+
+<p>
+    Razor Pages is a page-based programming model in ASP.NET Core. Each page has a
+    <code>.cshtml</code> file (the HTML plus Razor code) and an optional <code>.cshtml.cs</code>
+    file (the <strong>PageModel</strong> that holds the C# logic).
+</p>
+
+<h2>Razor syntax cheat sheet</h2>
+<table class="table">
+    <thead><tr><th>Syntax</th><th>Meaning</th></tr></thead>
+    <tbody>
+        <tr><td><code>@@Model.Property</code></td><td>Print a value from the PageModel</td></tr>
+        <tr><td><code>@@{ ... }</code></td><td>A block of C# code</td></tr>
+        <tr><td><code>@@if / @@foreach</code></td><td>Conditions and loops that generate HTML</td></tr>
+        <tr><td><code>@@page</code></td><td>Marks the file as a routable page</td></tr>
+        <tr><td><code>OnGet() / OnPost()</code></td><td>Handler methods for GET and POST requests</td></tr>
+    </tbody>
+</table>
+
+<h2>Live example of a loop</h2>
+<ul>
+    @foreach (var item in Model.Topics)
+    {
+        <li>@item</li>
+    }
+</ul>

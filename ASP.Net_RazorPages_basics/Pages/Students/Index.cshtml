@@ -1,0 +1,43 @@
+@page
+@model AspNetRazorPagesBasics.Pages.Students.IndexModel
+@{
+    ViewData["Title"] = "Students";
+}
+
+<h1>Students</h1>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert">@message</div>
+}
+
+<p><a asp-page="Create" class="btn">Add student</a></p>
+
+@if (!Model.Students.Any())
+{
+    <p>No students yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Id</th><th>Name</th><th>Email</th><th>Course</th><th>Age</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model.Students)
+            {
+                <tr>
+                    <td>@s.Id</td>
+                    <td>@s.Name</td>
+                    <td>@s.Email</td>
+                    <td>@s.Course</td>
+                    <td>@s.Age</td>
+                    <td>
+                        <a asp-page="Edit" asp-route-id="@s.Id">Edit</a> |
+                        <a asp-page="Delete" asp-route-id="@s.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,24 @@
+@page "{name?}"
+@model HelloModel
+@{
+    ViewData["Title"] = "Hello";
+}
+
+<h1>Routing demo</h1>
+
+@if (string.IsNullOrWhiteSpace(Model.Name))
+{
+    <p>No name in the URL. Try <a href="/Hello/Ankit">/Hello/Ankit</a>.</p>
+}
+else
+{
+    @for (int i = 0; i < Model.Times; i++)
+    {
+        <p class="big">Hello, @Model.Name!</p>
+    }
+}
+
+<p class="muted">
+    <code>@@page "{name?}"</code> makes <code>name</code> an optional route value.<br />
+    <code>?times=3</code> is a query-string value. Both are bound to the parameters of <code>OnGet</code>.
+</p>

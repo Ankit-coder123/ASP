@@ -1,0 +1,21 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h1>Welcome to Razor Pages</h1>
+<p>@Model.Greeting</p>
+<p class="muted">Server time when this page was rendered: <strong>@Model.ServerTime.ToString("dd MMM yyyy, hh:mm:ss tt")</strong></p>
+
+<h2>What is inside this project</h2>
+<table class="table">
+    <thead><tr><th>Concept</th><th>Where to see it</th></tr></thead>
+    <tbody>
+        <tr><td>Pages + PageModel (OnGet)</td><td><a asp-page="/Index">Home</a>, <a asp-page="/About">About</a></td></tr>
+        <tr><td>Routing (route values and query strings)</td><td><a asp-page="/Hello" asp-route-name="Ankit">/Hello/Ankit</a>, <a href="/Hello/Ankit?times=3">/Hello/Ankit?times=3</a></td></tr>
+        <tr><td>Forms, @@BindProperty, validation, TempData</td><td><a asp-page="/Contact">Contact</a></td></tr>
+        <tr><td>CRUD with dependency injection</td><td><a asp-page="/Students/Index">Students</a></td></tr>
+        <tr><td>Layout, _ViewStart, _ViewImports</td><td>Pages/Shared/_Layout.cshtml</td></tr>
+    </tbody>
+</table>

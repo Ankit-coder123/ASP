@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Razor Pages Basics</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <div class="brand">ASP.NET Razor Pages Basics</div>
+        <nav>
+            <a asp-page="/Index">Home</a>
+            <a asp-page="/About">About</a>
+            <a asp-page="/Hello">Hello (routing)</a>
+            <a asp-page="/Contact">Contact (form)</a>
+            <a asp-page="/Students/Index">Students (CRUD)</a>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer>&copy; @DateTime.Now.Year - Razor Pages Basics</footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

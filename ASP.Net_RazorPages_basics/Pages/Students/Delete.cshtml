@@ -1,0 +1,21 @@
+@page "{id:int}"
+@model AspNetRazorPagesBasics.Pages.Students.DeleteModel
+@{
+    ViewData["Title"] = "Delete student";
+}
+
+<h1>Delete student</h1>
+<p>Are you sure you want to delete this student?</p>
+
+<table class="table">
+    <tr><th>Name</th><td>@Model.Student.Name</td></tr>
+    <tr><th>Email</th><td>@Model.Student.Email</td></tr>
+    <tr><th>Course</th><td>@Model.Student.Course</td></tr>
+    <tr><th>Age</th><td>@Model.Student.Age</td></tr>
+</table>
+
+<form method="post">
+    <input type="hidden" name="id" value="@Model.Student.Id" />
+    <button type="submit" class="btn danger">Yes, delete</button>
+    <a asp-page="Index" class="btn secondary">Cancel</a>
+</form>

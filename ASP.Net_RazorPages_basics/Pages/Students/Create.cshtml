@@ -1,0 +1,32 @@
+@page
+@model AspNetRazorPagesBasics.Pages.Students.CreateModel
+@{
+    ViewData["Title"] = "Add student";
+}
+
+<h1>Add student</h1>
+
+<form method="post" class="form">
+    <label asp-for="Student.Name"></label>
+    <input asp-for="Student.Name" />
+    <span asp-validation-for="Student.Name" class="error"></span>
+
+    <label asp-for="Student.Email"></label>
+    <input asp-for="Student.Email" />
+    <span asp-validation-for="Student.Email" class="error"></span>
+
+    <label asp-for="Student.Course"></label>
+    <input asp-for="Student.Course" />
+    <span asp-validation-for="Student.Course" class="error"></span>
+
+    <label asp-for="Student.Age"></label>
+    <input asp-for="Student.Age" />
+    <span asp-validation-for="Student.Age" class="error"></span>
+
+    <button type="submit" class="btn">Save</button>
+    <a asp-page="Index" class="btn secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
